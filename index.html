@@ -577,8 +577,7 @@ html.chatfull .chf{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))
 .dh h2{margin:0}
 .dstreak{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(255,140,40,.28),rgba(255,70,70,.24));border:1px solid rgba(255,150,60,.5);font-weight:800;font-size:.8rem}
 .dstreak i{font-style:normal}.dstreak b{font-family:Cairo,sans-serif}
-.dgrid,
-.dgrid{grid-template-columns:repeat(6,1fr)}
+.dgrid{display:grid;gap:6px;grid-template-columns:repeat(6,1fr)}
 
 .dt{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.78rem;color:var(--muted);overflow:hidden}
 .dt b{font-family:Cairo,sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem}
@@ -597,21 +596,10 @@ html.chatfull .chf{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))
 .dclaim{position:relative;overflow:hidden;font-size:1.05rem}
 .dclaim:not(:disabled){animation:dclaim 2s ease-in-out infinite}
 @keyframes dclaim{50%{box-shadow:0 0 0 5px rgba(var(--a1c),.25),0 10px 28px rgba(var(--a1c),.6)}}
-.dcd2,
-.dcd2 b,
+.dcd2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.dcd2 b{font-family:Cairo,sans-serif;font-variant-numeric:tabular-nums;font-size:1rem;color:var(--text);letter-spacing:.04em}
 .dbar{flex-basis:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .dbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
-
-
-
-
-
-
-
-
-
-
-
 
 /* daily reward popup: clean and minimal, the page behind stays sharp */
 html body #dlp.pop{background:rgba(0,0,0,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -909,7 +897,7 @@ function buildOrderUI(){buildTPick();
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.4";
+const APP_VER="5.4.1";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
