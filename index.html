@@ -576,12 +576,12 @@ html.chatfull .chf{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dh h2{margin:0}
 .dstreak{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(255,140,40,.28),rgba(255,70,70,.24));border:1px solid rgba(255,150,60,.5);font-weight:800;font-size:.8rem}
-.dstreak i{font-style:normal}.dstreak b{font-family:Orbitron,sans-serif}
-.dgrid,.dlstrip{display:grid;gap:6px}
+.dstreak i{font-style:normal}.dstreak b{font-family:Cairo,sans-serif}
+.dgrid,
 .dgrid{grid-template-columns:repeat(6,1fr)}
-.dlstrip{grid-template-columns:repeat(7,1fr);margin:14px 0}
+
 .dt{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.78rem;color:var(--muted);overflow:hidden}
-.dt b{font-family:Orbitron,sans-serif;font-size:.78rem}
+.dt b{font-family:Cairo,sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem}
 .dt span{display:flex;align-items:center;gap:1px;font-size:.54rem;font-weight:800;color:#8fe3ff}
 .dt .gi{width:.95em;height:.95em;margin:0}
 .dt.ms{border-color:rgba(120,200,255,.5);background:rgba(90,150,255,.12)}
@@ -591,28 +591,48 @@ html.chatfull .chf{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))
 .dt.nw{color:#fff;border-color:var(--a1l);background:rgba(var(--a1c),.28);animation:dtp 1.5s ease-in-out infinite}
 @keyframes dtp{50%{box-shadow:0 0 0 4px rgba(var(--a1c),.35),0 0 18px rgba(var(--a1c),.7);transform:scale(1.06)}}
 .dnext{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px;font-weight:800}
-.rc{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(245,192,38,.28),rgba(168,106,5,.25));border:1px solid rgba(245,192,38,.55);font-family:Orbitron,sans-serif;font-weight:800;font-size:.85rem}
+.rc{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(245,192,38,.28),rgba(168,106,5,.25));border:1px solid rgba(245,192,38,.55);font-family:Cairo,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;font-weight:800;font-size:.85rem}
 .rc.v{background:linear-gradient(135deg,rgba(74,168,255,.3),rgba(139,77,255,.28));border-color:rgba(120,190,255,.6)}
 .rc .gi{width:1.2em;height:1.2em;margin:0}
 .dclaim{position:relative;overflow:hidden;font-size:1.05rem}
 .dclaim:not(:disabled){animation:dclaim 2s ease-in-out infinite}
 @keyframes dclaim{50%{box-shadow:0 0 0 5px rgba(var(--a1c),.25),0 10px 28px rgba(var(--a1c),.6)}}
-.dcd2,.dlcd{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}
-.dcd2 b,.dlcd b{font-family:Orbitron,sans-serif;font-size:1rem;color:var(--text);letter-spacing:.04em}
+.dcd2,
+.dcd2 b,
 .dbar{flex-basis:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .dbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
-.dlbox{max-width:360px;position:relative;overflow:hidden;text-align:center;padding:24px 18px 18px}
-.dlbox>*{position:relative}
-.dlhalo{position:absolute!important;left:50%;top:-70px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:conic-gradient(rgba(var(--a1c),.7),transparent 25%,rgba(var(--a2c),.7) 50%,transparent 75%,rgba(var(--a1c),.7));filter:blur(24px);opacity:.75;animation:dlspin 9s linear infinite;pointer-events:none}
-@keyframes dlspin{to{transform:rotate(360deg)}}
-.dlbadge{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff7c2,#f5c026 55%,#a86a05);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 46px rgba(245,192,38,.7);color:#4a2c00;animation:dlpop .6s cubic-bezier(.2,1.4,.3,1)}
-.dlbadge.ms{background:radial-gradient(circle at 30% 25%,#e4faff,#4aa8ff 55%,#6b34e0);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 46px rgba(110,160,255,.8);color:#fff}
-.dlbadge small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;margin-bottom:-4px}
-.dlbadge b{display:block;font:900 2.7rem/1 Orbitron,sans-serif}
-@keyframes dlpop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
-.dlrew{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}
-.dlrew .rc{font-size:1rem;padding:7px 16px}
 
+
+
+
+
+
+
+
+
+
+
+
+/* daily reward popup: clean and minimal, the page behind stays sharp */
+html body #dlp.pop{background:rgba(0,0,0,.62)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #dlp .dlbox{position:relative;width:min(340px,92vw);max-width:340px;padding:28px 20px 20px;border-radius:26px;overflow:hidden;text-align:center;background:#14161f!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 24px 60px rgba(0,0,0,.6)!important}
+.dlglow{position:absolute;top:-100px;left:50%;width:280px;height:200px;margin-left:-140px;background:radial-gradient(closest-side,rgba(var(--a1c),.38),transparent);pointer-events:none}
+.dlbox>*{position:relative}.dlbox>.dlglow{position:absolute}
+.dleye{font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--a1l)}
+.dlday{margin:4px 0 18px;font-size:1.35rem;font-weight:800}
+.dlday b{font-family:Cairo,sans-serif;font-variant-numeric:tabular-nums}
+.dlrew{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.dlrew .rw{flex:1;max-width:150px;padding:16px 8px 12px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:4px}
+.dlrew .rw .gi{width:38px;height:38px;margin:0}
+.dlrew .rw b{font-size:1.9rem;line-height:1.1;font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.dlrew .rw small{font-size:.72rem;color:var(--muted);font-weight:700}
+.dlrew .rw.v{border-color:rgba(120,190,255,.5);background:rgba(90,150,255,.1)}
+.dlprog{margin:0 0 18px;text-align:start}
+.dlprog .t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:7px}
+.dlprog .t .notr{display:inline-flex;align-items:center;gap:3px;direction:ltr;color:#8fe3ff}
+.dlprog .t .gi{width:1.1em;height:1.1em;margin:0}
+.dlprog .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.dlprog .bar i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
 </style>
 </head>
 <body class="anon">
@@ -789,12 +809,11 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
 
 
 <div class="pop" id="pop" role="dialog" aria-live="polite"><div class="pbox"><div class="pt" id="popT"></div><div class="pn" id="popN"></div><p class="ps" id="popS"></p><p class="ps" id="popD" hidden></p><button class="btn" id="popGo" hidden>الذهاب إلى جوائزي</button><button class="btn" id="popOk">حسناً</button></div></div>
-<div class="pop" id="dlp" role="dialog"><div class="pbox dlbox"><div class="dlhalo"></div>
-  <div class="dlbadge" id="dlBadge"><span id="dlDay"></span></div>
-  <div class="pt" id="dlTitle" style="font-size:1.9rem"></div>
+<div class="pop" id="dlp" role="dialog"><div class="pbox dlbox"><div class="dlglow"></div>
+  <div class="dleye" id="dlEye"></div>
+  <div class="dlday" id="dlDay"></div>
   <div class="dlrew" id="dlRew"></div>
-  <div class="dlstrip" id="dlStrip"></div>
-  <div class="dlcd" id="dlCdBox" hidden><small>المكافأة التالية بعد</small><b class="notr" data-cd="next"></b></div>
+  <div class="dlprog" id="dlProg"></div>
   <button class="btn" id="dlGo">استلم المكافأة</button>
   <button class="sm" id="dlLater" style="margin-top:8px">لاحقاً</button></div></div>
 <div class="pop" id="rate" role="dialog"><div class="pbox rbox"><div class="pt" style="font-size:2rem">قيّم خدمتك</div><p class="ps" id="rSv" style="margin:6px 0 10px"></p><div class="rchips" id="rChips"></div><div class="rstars" id="rStars"></div><textarea id="rTxt" maxlength="300" rows="3" placeholder="اكتب تعليقك (اختياري)"></textarea><div class="err" id="rErr"></div><button class="btn" id="rGo">إرسال التقييم</button><button class="sm" id="rLater" style="margin-top:8px">لاحقاً</button></div></div>
@@ -890,7 +909,7 @@ function buildOrderUI(){buildTPick();
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.3";
+const APP_VER="5.4";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -1089,8 +1108,8 @@ function render(){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   tickDaily();renderTasks();renderWheelBtn();renderPrizes();renderOrders();renderAcc();
 }
-/* 30-day daily login: one claim every 24 hours, weekly VIP gifts on days 7, 14, 21 and 30 */
-const VM={7:10,14:20,21:30,30:30};
+/* 30-day daily login: one claim every 24 hours, a weekly VIP gift that grows by 10 each week (days 7, 14, 21, 28 and the last day, 30) */
+const VM={7:10,14:20,21:30,28:40,30:50},VMK=[7,14,21,28,30];
 const dReward=n=>({np:(((n-1)%7)+1)*5,vp:VM[n]||0});
 const pad2=n=>String(n).padStart(2,"0");
 const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad2(Math.floor(t/3600))+":"+pad2(Math.floor(t%3600/60))+":"+pad2(t%60)};
@@ -1136,15 +1155,18 @@ async function dailyLogin(){
   catch(e){toast("تعذّر تسجيل الدخول اليومي، حاول مجدداً.");return null}
 }
 /* popup: shown once when a new reward becomes available, not on every visit */
-function fillDaily(claimed){
-  const st=dlState(),n=claimed?claimed.st:st.nextDay,rw=dReward(n),ms=!!VM[n],done=claimed?n:st.done;
-  $("dlDay").innerHTML='<small>اليوم</small><b class="notr">'+n+"</b>";
-  $("dlBadge").classList.toggle("ms",ms);
-  $("dlTitle").textContent=claimed?"تم الاستلام!":(ms?"مكافأة أسبوعية!":"مكافأة اليوم");
-  $("dlRew").innerHTML=rewHTML(rw.np,rw.vp);
-  const w=Math.floor((n-1)/7),a=w*7+1,b=Math.min(30,a+6),strip=$("dlStrip");strip.innerHTML="";
-  for(let i=a;i<=b;i++){const t=document.createElement("div");t.className="dt"+(i<=done?" dn":"")+(i===n&&!claimed?" nw":"")+(VM[i]?" ms":"");t.innerHTML=tileHTML(i);strip.appendChild(t)}
-  $("dlGo").hidden=!!claimed;$("dlGo").disabled=false;$("dlLater").textContent=claimed?"حسناً":"لاحقاً";$("dlCdBox").hidden=!claimed;
+function fillDaily(){
+  const st=dlState(),n=st.nextDay,rw=dReward(n),ms=!!VM[n];
+  $("dlEye").textContent=ms?"هدية أسبوعية":"المكافأة اليومية";
+  $("dlDay").innerHTML='<span>اليوم</span> <b class="notr">'+n+'</b> <span>من</span> <b class="notr">30</b>';
+  $("dlRew").innerHTML='<div class="rw">'+svgi("coin")+'<b class="notr">+'+rw.np+'</b><small>نقاط</small></div>'+(rw.vp?'<div class="rw v">'+svgi("gem")+'<b class="notr">+'+rw.vp+'</b><small>نقاط VIP</small></div>':"");
+  const pr=$("dlProg");
+  if(ms){pr.hidden=true}else{
+    const nx=VMK.find(m=>m>n),pv=[0,...VMK].filter(m=>m<n).pop()||0,pct=Math.max(0,Math.min(100,(st.done-pv)/(nx-pv)*100));
+    pr.hidden=false;pr.style.setProperty("--p",pct+"%");
+    pr.innerHTML='<div class="t"><span>الهدية الأسبوعية القادمة</span><span class="notr">'+svgi("gem")+"+"+VM[nx]+" · "+nx+"</span></div><div class=\"bar\"><i></i></div>";
+  }
+  $("dlGo").disabled=false;$("dlGo").textContent="استلم المكافأة";
 }
 function maybeDaily(){
   if(!uid||!loaded||document.documentElement.classList.contains("aw")||document.documentElement.classList.contains("chatfull"))return;
@@ -1153,7 +1175,7 @@ function maybeDaily(){
   if(seen===key)return;
   if(["pop","rate","dlp"].some(k=>$(k).classList.contains("show")))return;
   try{localStorage.setItem("tb-dl",key)}catch(e){}
-  fillDaily(null);$("dlp").classList.add("show");
+  fillDaily();$("dlp").classList.add("show");
 }
 function renderTasks(){
   const box=$("tasks");box.innerHTML="";
@@ -1406,7 +1428,7 @@ $("chi").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendC
 ["أريد حجز موعد","أريد تعديل طلبي","هل يوجد خصم اليوم؟"].forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>{$("chi").value=x;$("chi").focus()};$("chq").appendChild(b)});
 $("dBtn").onclick=async()=>{const r=await dailyLogin();if(r){confetti(50);chime(false)}};
 $("spin").onclick=spin;initSound();$("rGo").onclick=sendRate;
-$("dlGo").onclick=async()=>{$("dlGo").disabled=true;const r=await dailyLogin();if(r){fillDaily(r);confetti(90);chime(true)}else $("dlGo").disabled=false};
+$("dlGo").onclick=async()=>{$("dlGo").disabled=true;const r=await dailyLogin();if(r){$("dlGo").textContent="تم الاستلام ✓";confetti(90);chime(true);setTimeout(()=>$("dlp").classList.remove("show"),850)}else $("dlGo").disabled=false};
 $("dlLater").onclick=()=>$("dlp").classList.remove("show");$("rLater").onclick=()=>{if(rvCur)rvLater.add(rvCur.id);$("rate").classList.remove("show")};
 $("popOk").onclick=()=>$("pop").classList.remove("show");$("popGo").onclick=()=>{$("pop").classList.remove("show");const n=document.querySelector('#nav button[data-t="rew"]');if(n)n.click();setTimeout(()=>{const m=document.querySelector('[data-s="mine"]');if(m)m.click()},60)};setInterval(()=>{if(uid&&loaded)renderPrizes()},60000);
 $("oGo").onclick=sendOrder;

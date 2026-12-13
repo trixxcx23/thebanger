@@ -1,6 +1,7 @@
 (function(){
   const AR=/[\u0600-\u06FF]/;
   const D={
+"المكافأة اليومية":"Daily reward","هدية أسبوعية":"Weekly gift","من":"of","نقاط":"Points","الهدية الأسبوعية القادمة":"Next weekly gift",
 "يوم متتالٍ":"day streak","مكافأة اليوم":"Today's reward","مكافأة الغد":"Tomorrow's reward","استلم المكافأة":"Claim reward","تم الاستلام ✓":"Claimed ✓","المكافأة التالية بعد":"Next reward in","حافظ على سلسلتك، متبقٍ":"Keep your streak, time left","مكافأة أسبوعية!":"Weekly reward!","تم الاستلام!":"Claimed!","اليوم":"Day","لاحقاً":"Later","حسناً":"OK",
 "اختيار يوم آخر":"Pick another day","الموعد المختار":"Selected date",
 "رجوع":"Back","سادة داكن":"Solid Dark",
