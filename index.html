@@ -624,6 +624,8 @@ html body #dlp .dlbox{position:relative;width:min(340px,92vw);max-width:340px;pa
 .dlprog .t .gi{width:1.2em;height:1.2em;margin:0}
 .dlprog .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .dlprog .bar i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.chip em{font-style:normal;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.72rem;font-weight:800;direction:ltr;display:inline-block}
+.chipnote{margin:8px 2px 0;font-size:.78rem;line-height:1.7;text-align:center}
 </style>
 </head>
 <body class="anon">
@@ -746,7 +748,7 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
           <p class="sub" id="qInfo" style="text-align:center"></p>
           <button class="btn go" id="spin"></button>
         </div>
-        <div class="card"><h2>الجوائز المتاحة</h2><div class="chips" id="chips"></div></div>
+        <div class="card"><h2>الجوائز المتاحة</h2><div class="chips" id="chips"></div><p class="sub chipnote" id="wNote" hidden>هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.</p></div>
       </div>
       <div id="s-mine" hidden><div class="card" id="prizes"></div></div>
       <div id="s-games" hidden><div id="clipRoot"></div></div>
@@ -851,13 +853,12 @@ const WH={
   {n:"خصم 10%",l:["خصم 10%"],w:3,ci:2},TA,
   {n:"خصم 20%",l:["خصم 20%"],w:1,ci:3},TA]},
  v:{cost:VCOST,key:"vp",list:[
-  {n:"خصم 10%",l:["خصم 10%"],w:20,ci:0,vc:0},
-  {n:"خصم 20%",l:["خصم 20%"],w:24,ci:2,vc:1},
-  {n:"خصم 10%",l:["خصم 10%"],w:20,ci:0,vc:0},
-  {n:"خصم 20%",l:["خصم 20%"],w:24,ci:2,vc:1},
-  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:2.5,ci:1,vc:2},
-  {n:"حلاقة مجانية",l:["حلاقة","مجانية"],w:1,ci:3,vc:3,big:1},
-  {n:GRAND,l:["حلاقة +","استشوار"],w:.5,ci:4,big:1,grand:1}]}
+  {n:"خصم 5%",l:["خصم 5%"],w:32,ci:0,vc:4},
+  {n:"خصم 10%",l:["خصم 10%"],w:32,ci:2,vc:0},
+  {n:"خصم 20%",l:["خصم 20%"],w:22,ci:2,vc:1},
+  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:20,ci:1,vc:2},
+  {n:"حلاقة مجانية",l:["حلاقة","مجانية"],w:4,ci:3,vc:3,big:1},
+  {n:GRAND,l:["حلاقة +","استشوار"],w:1,ci:4,big:1,grand:1}]}
 };
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>fmt(new Date());
@@ -901,7 +902,7 @@ function buildOrderUI(){buildTPick();
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.5";
+const APP_VER="5.7";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -1044,7 +1045,7 @@ function buildMenu(){
 }
 const pt=(a,r)=>{const q=a*Math.PI/180;return[160+r*Math.sin(q),160-r*Math.cos(q)]};
 const slice=(i,N,r)=>{const A=pt(i*360/N,r),B=pt((i+1)*360/N,r);return"M160,160 L"+A[0].toFixed(1)+","+A[1].toFixed(1)+" A"+r+","+r+" 0 0 1 "+B[0].toFixed(1)+","+B[1].toFixed(1)+" Z"};
-const VF=["#4a0f24","#10294a","#241b08","#35200a"];
+const VF=["#4a0f24","#10294a","#241b08","#35200a","#2a1744"];
 function buildWheel(){
   const L=WH[kind].list,N=L.length,SEG=360/N,V=kind==="v";
   const ww=$("ww");ww.classList.toggle("vip",V);ww.parentElement.classList.toggle("vipcard",V);
@@ -1066,8 +1067,8 @@ function buildWheel(){
     h+='<circle cx="160" cy="160" r="20" style="fill:var(--sn);stroke:var(--a1)" stroke-width="3"/><circle cx="160" cy="160" r="8" style="fill:var(--a1)"/>';
   }
   const w=$("wheel");w.style.transform="rotate(0deg)";rot=0;w.innerHTML=h;
-  $("chips").innerHTML="";
-  L.filter((p,i)=>!p.none&&L.findIndex(q=>q.n===p.n)===i).forEach(p=>{const c=document.createElement("div");c.className="chip"+(p.grand?" g":"");c.innerHTML='<i></i><span></span>';c.querySelector("i").style.background=V?(p.grand?"#e2b13c":VF[p.vc]):"var(--s"+p.ci+")";c.querySelector("span").textContent=p.n+(p.grand?" (الجائزة الكبرى)":"");$("chips").appendChild(c)});
+  $("chips").innerHTML="";$("wNote").hidden=!V;
+  L.filter((p,i)=>!p.none&&L.findIndex(q=>q.n===p.n)===i).forEach(p=>{const c=document.createElement("div");c.className="chip"+(p.grand?" g":"");c.innerHTML='<i></i><span></span>';c.querySelector("i").style.background=V?(p.grand?"#e2b13c":VF[p.vc]):"var(--s"+p.ci+")";c.querySelector("span").textContent=p.n+(p.grand?" (الجائزة الكبرى)":"");if(V){const tot=L.reduce((a,x)=>a+x.w,0),em=document.createElement("em");em.textContent=+(p.w/tot*100).toFixed(1)+"%";c.appendChild(em)}$("chips").appendChild(c)});
 }
 function orderTotal(){
   const h=HAIR.find(x=>x.id===$("oH").value),t=STYLE.find(x=>x.id===$("oS").value);
@@ -1100,8 +1101,8 @@ function render(){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   tickDaily();renderTasks();renderWheelBtn();renderPrizes();renderOrders();renderAcc();
 }
-/* daily login: 30 days, renews at midnight (Cairo time), weekly VIP gift on days 7, 14, 21 (10 each) and 28 (20) */
-const VM={7:10,14:10,21:10,28:20},VMK=[7,14,21,28];
+/* daily login: 30 days, renews at midnight (Cairo time), weekly VIP gift on days 7, 14, 21 (5 each) and 28 (15) */
+const VM={7:5,14:5,21:5,28:15},VMK=[7,14,21,28];
 const dReward=n=>({np:(((n-1)%7)+1)*5,vp:VM[n]||0});
 const pad2=n=>String(n).padStart(2,"0");
 const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad2(Math.floor(t/3600))+":"+pad2(Math.floor(t%3600/60))+":"+pad2(t%60)};
@@ -1298,7 +1299,7 @@ async function spin(){
     i=pickW(L.map((p,j)=>j).filter(j=>win?!L[j].none:L[j].none),j=>L[j].w);
     const sc=used+1;upd.sc=sc;upd.sr=sc>=MAXSPIN?Date.now()+30*864e5:0;
   }else{
-    const vk=s.vk||0,f=Math.min(3,1+.1*vk),isFree=p=>p.n==="استشوار مجاني"||p.n==="حلاقة مجانية"||p.grand;
+    const vk=s.vk||0,f=Math.min(2.5,1+.1*vk),isFree=p=>!!p.big;
     i=pickW(L.map((p,j)=>j),j=>{const p=L[j];let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
     upd.vk=isFree(L[i])?0:Math.min(50,vk+1);
     if(boosted)upd.boost=s.boost-1;
