@@ -1,4 +1,4 @@
-const C="thebanger-v36",SDK="tb-sdk-v1";
+const C="thebanger-v16",SDK="tb-sdk-v1";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==SDK).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
@@ -9,7 +9,7 @@ self.addEventListener("fetch",e=>{
     return;
   }
   if(u.origin!==location.origin)return;
-  const isDoc=r.mode==="navigate"||u.pathname.endsWith(".html")||u.pathname.endsWith("/");
+  const isDoc=r.mode==="navigate"||/\.(html|js|css|webmanifest)$/.test(u.pathname)||u.pathname.endsWith("/");
   if(isDoc){
     e.respondWith(new Promise(res=>{
       let done=false;

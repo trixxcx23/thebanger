@@ -1,20 +1,6 @@
 (function(){
   const AR=/[\u0600-\u06FF]/;
   const D={
-"هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.":"These are base chances; the chance of the free haircut and the grand prize grows the more spins you make without winning them.",
-"المكافأة اليومية":"Daily reward","هدية أسبوعية":"Weekly gift","من":"of","نقاط":"Points","الهدية الأسبوعية القادمة":"Next weekly gift",
-"يوم متتالٍ":"day streak","مكافأة اليوم":"Today's reward","مكافأة الغد":"Tomorrow's reward","استلم المكافأة":"Claim reward","تم الاستلام ✓":"Claimed ✓","المكافأة التالية بعد":"Next reward in","حافظ على سلسلتك، متبقٍ":"Keep your streak, time left","مكافأة أسبوعية!":"Weekly reward!","تم الاستلام!":"Claimed!","اليوم":"Day","لاحقاً":"Later","حسناً":"OK",
-"اختيار يوم آخر":"Pick another day","الموعد المختار":"Selected date",
-"رجوع":"Back","سادة داكن":"Solid Dark",
-"تخفيض مُفعَّل":"Discount active","استُخدم في طلب ✓":"Used in an order ✓",
-"ينقص 5 جنيهات من:":"5 EGP off:","الأسعار الجديدة:":"New prices:","تختلف الخدمات المشمولة وأسعارها حسب نسبة الخصم، وتظهر عند تفعيل التخفيض.":"The covered services and their prices depend on the discount percentage, and are shown when you activate it.",
-"مراسلة":"Message","تفعيل التخفيض":"Activate discount","مُفعَّل ✓ (إلغاء التفعيل)":"Active ✓ (tap to deactivate)","توجّه إلى خانة «جوائزي» وفعّل التخفيض ليظهر في قائمة الأسعار.":"Go to \"My prizes\" and activate the discount so it appears in the price list.","الذهاب إلى جوائزي":"Go to my prizes","أُلغي تفعيل التخفيض":"Discount deactivated","تم تفعيل التخفيض، وسيظهر في قائمة الأسعار.":"Discount activated; it now shows in the price list.","تعذّر تغيير حالة التخفيض":"Could not change the discount status","يُطبَّق التخفيض المُفعَّل على حلاقة الشعر الكلاسيك وتدريج الشعر 3D فقط.":"The active discount applies to the classic haircut and 3D fade only.",
-"أنت":"You","الصالون":"Salon","رد على أنت":"Replying to you","رد على الصالون":"Replying to the salon","رد":"Reply","تعديل":"Edit","حذف لدي":"Delete for me","حذف للجميع":"Delete for everyone","تم حذف هذه الرسالة":"This message was deleted","معدّلة":"edited","تعديل الرسالة":"Edit message","انتهت مهلة الحذف للجميع":"The time to delete for everyone has passed","انتهت مهلة التعديل":"The time to edit has passed",
-"صباحًا":"AM","مساءً":"PM","أُلغي تلقائياً":"Auto-cancelled","انقضى موعد حجزك بأكثر من ساعة دون حضور. يمكنك إرسال طلب جديد في أي وقت.":"Your booking time passed by more than an hour without arrival. You can send a new order any time.",
-"💎 عجلة VIP":"💎 VIP wheel",
-"طلب جديد":"New order","الخدمة":"Service","اختر اليوم":"Pick a day","اختر الوقت":"Pick a time","التالي":"Next","قيّم خدمتك":"Rate your service","اختر الخدمة التي حصلت عليها":"Choose the service you received","اكتب تعليقك (اختياري)":"Write a comment (optional)","إرسال التقييم":"Submit rating","لاحقاً":"Later","شكراً لتقييمك!":"Thanks for your rating!","اختر عدد النجوم.":"Please choose a star rating.","اختر الخدمة التي حصلت عليها.":"Please choose the service you received.","تعذّر إرسال التقييم، يرجى المحاولة مجدداً.":"Could not send the rating, please try again.","أدِر":"Spin",
-"احجز موعدك":"Book your appointment","اختر خدمتك والموعد المناسب، وتتم مراجعة الطلب والرد عليه خلال 24 ساعة.":"Choose your service and a suitable time; your order is reviewed and answered within 24 hours.","(اختياري)":"(optional)","الموعد":"Appointment","أو اختر وقتاً آخر":"Or pick another time","اليوم":"Today","تثبيت التطبيق":"Install app",
-"تعذّر التحقق الأمني، حاول مجدداً.":"Security check failed, please try again.","يرجى المحاولة لاحقاً":"Please try again later","نرد عليك في أقرب وقت":"We reply as soon as possible","الرقم:":"Number:","عرض":"View","الإصدار":"Version","العربية":"العربية","Mini Game":"Mini Game",
 "ألعاب":"Games","أو":"or","إرسال":"Send","إرسال الطلب":"Send order","إرفاق صورة الإيصال":"Attach receipt photo","إضافة / تغيير الصورة":"Add / change photo","إعادة إرسال الرسالة":"Resend message","إعدادات الصوت":"Sound settings","إنشاء الحساب":"Create account","إيصال التحويل":"Transfer receipt","إيموجي":"Emoji",
 "أوافق على استلام الرسائل والتأكيدات على بريدي الإلكتروني.":"I agree to receive messages and confirmations by email.",
 "اضغط «احجز الآن» بجانب الخدمة لإضافتها إلى طلبك، وتتم مراجعة الطلب خلال 24 ساعة.":"Tap “Book now” next to a service to add it to your order. Orders are reviewed within 24 hours.",
@@ -26,7 +12,7 @@
 "لتثبيت التطبيق على هاتفك: في أندرويد اضغط «تثبيت التطبيق»، وفي آيفون اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».":"To install the app on your phone: on Android tap “Install app”; on iPhone tap the Share button in Safari, then “Add to Home Screen”.",
 "لم يتم تأكيد بريدك الإلكتروني بعد. يرجى فتح رسالة التأكيد (وتفقد مجلد الرسائل غير المرغوبة).":"Your email isn't confirmed yet. Please open the confirmation message (and check your spam folder).",
 "متاح للرد · نرد عليك في أقرب وقت":"Available · We reply as soon as possible","مستوى الصوت":"Volume","ملاحظات (اختياري)":"Notes (optional)","مهام نقاط VIP":"VIP point tasks","نسخ الرقم":"Copy number","نسيت كلمة المرور؟":"Forgot your password?","نقاط VIP":"VIP points","نقاطي":"My points","نقاطك العادية":"Your regular points",
-"يؤكد الحلاق إنجاز الخدمة بإدخال الرمز السري. تُحتسب خدمة واحدة في اليوم.":"The barber confirms the service. One service counts per day.","يُستخدم بريدك الإلكتروني لإرسال الإشعارات والتأكيدات.":"Your email is used to send notifications and confirmations.","★ عجلة VIP":"★ VIP wheel","عجلة VIP":"VIP wheel","اللغة / Language":"Language",
+"يؤكد الحلاق إنجاز الخدمة بإدخال الرمز السري. تُحتسب خدمة واحدة في اليوم.":"The barber confirms the service. One service counts per day.","يُستخدم بريدك الإلكتروني لإرسال الإشعارات والتأكيدات.":"Your email is used to send notifications and confirmations.","★ عجلة VIP":"★ VIP wheel","عجلة VIP":"VIP wheel","اللغة / Language":"Language","احجز الآن":"Book now","الإصدار 5.0":"Version 5.0","الدفع:":"Payment:","ماكينة حلاقة":"Hair clipper","الموعد غير متاح":"That time isn't available","لم يصلنا التحويل":"We haven't received the transfer","بيانات الطلب غير واضحة":"The order details are unclear","يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December","الأحد":"Sunday","الاثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday",
 "(الجائزة الكبرى)":"(Grand prize)","(تم إرفاق الإيصال ✓)":"(receipt attached ✓)","(يُضاف سعر حلاقة الدقن عند الصالون)":"(the beard shave price is added at the salon)","+ حلاقة الدقن":"+ beard shave","· جاهز للدوران":"· ready to spin","افتقدناك منذ أكثر من شهر، ويسرّنا استقبالك.":"We've missed you for over a month — we'd love to see you.","جنيه":"EGP",
 "ماكينة الحلاقة":"Hair clipper","اضغط باستمرار على الماكينة لتسمع صوتها الحقيقي، وقرّبها من رأس صديقك لمقلب ممتع.":"Press and hold the clipper to hear its real sound, and bring it near your friend's head for a fun prank.","تشغيل مستمر":"Keep running","للمزاح فقط. ارفع صوت جهازك للحصول على أفضل تجربة.":"Just for fun. Turn your volume up for the best experience.","كلاسيك":"Classic","برو":"Pro","ترمر":"Trimmer",
 "لا توجد طلبات بعد.":"No orders yet.","السعر عند الصالون":"Price at the salon","بدون":"None","لا توجد جوائز بعد.":"No prizes yet.","حظ مضاعف":"Double luck","أريد تعديل طلبي":"I want to edit my order","أريد حجز موعد":"I want to book an appointment","هل يوجد خصم اليوم؟":"Is there a discount today?",
@@ -48,9 +34,6 @@
   };
   const keys=Object.keys(D).sort((a,b)=>b.length-a.length);
   const FULL=[
-[/^تخفيض مُفعَّل: خصم (\d+)%$/,"Active discount: $1%"],
-[/^الإجمالي: (\d+) جنيه \(بعد خصم (\d+)%\)$/,"Total: $1 EGP (after $2% discount)"],
-[/^تحتاج إلى (\d+) من (النقاط|نقاط VIP)$/,(m,n,k)=>"Needs "+n+(k==="النقاط"?" points":" VIP points")],
    [/^يوم (\d+)$/,"Day $1"],
    [/^تتابع (\d+) يوم$/,"Streak: $1 days"],
    [/^تحتاج (\d+) نقطة (VIP )?لتدوير العجلة$/,(m,a,b)=>"You need "+a+" "+(b?"VIP ":"")+"points to spin"],
@@ -58,33 +41,35 @@
    [/^اللفات المجانية المتاحة: (\d+) من (\d+)، وخصم مضمون خلال كل (\d+) لفات، وجوائزها صالحة 7 أيام\.$/,"Free spins available: $1 of $2. A discount is guaranteed every $3 spins, and prizes are valid for 7 days."],
    [/^تتجدد لفاتك المجانية بعد (\d+) يوماً\.$/,"Your free spins renew in $1 days."],
    [/^تم تسجيل دخولك اليوم\. نقاط الغد: (\d+) نقطة\.$/,"You've checked in today. Tomorrow's points: $1."],
-   [/^نقاط اليوم: (\d+) نقطة\. تزداد النقاط يومياً حتى اليوم السابع ثم تبدأ الدورة من جديد، وتعود للبداية إذا انقطع دخولك ليوم\.$/,"Today's points: $1. Points grow daily up to day 7, then the cycle starts over; it also restarts if you miss a day."],
+   [/^نقاط اليوم: (\d+) نقطة\. تزداد النقاط يومياً حتى اليوم السابع، ويبدأ العدّ من جديد عند انقطاع الدخول ليوم\.$/,"Today's points: $1. Points grow daily up to day 7, and the count restarts if you miss a day."],
    [/^تمت إضافة (\d+) نقطة$/,"Added $1 points"],
    [/^متبقي (\d+) يوم و(\d+) ساعة$/,"Left: $1d $2h"],[/^متبقي (\d+) يوم$/,"Left: $1d"],[/^متبقي (\d+) ساعة$/,"Left: $1h"],
    [/^طلب #(\S+) – (.+)$/,(m,a,b)=>"Order #"+a+" – "+tr(b)],
    [/^تم قبول طلبك #(\S+) \((.+)\)\. الموعد: (.+)\. بانتظارك!$/,(m,a,b,c)=>"Your order #"+a+" ("+tr(b)+") has been accepted. Appointment: "+c+". We're waiting for you!"],
-   [/^نعتذر، تعذّر قبول طلبك #(\S+)( – السبب: (.+?))?\. يمكنك اختيار موعد آخر\.$/,(m,a,b,c)=>"Sorry, we couldn't accept your order #"+a+(c?" – reason: "+c:"")+". You can choose another time."],
+   [/^نعتذر، تعذّر قبول طلبك #(\S+)( – السبب: (.+?))?\. يمكنك اختيار موعد آخر\.$/,(m,a,b,c)=>"Sorry, we couldn't accept your order #"+a+(c?" – reason: "+tr(c):"")+". You can choose another time."],
    [/^تمت إضافة (\d+) نقطة VIP إلى رصيدك بعد خدمة «(.+)»\. شكراً لزيارتك!$/,(m,a,b)=>a+" VIP points were added to your balance after “"+tr(b)+"”. Thank you for visiting!"],
    [/^تم تسليم جائزتك «(.+)»\. نتمنى لك يوماً سعيداً!$/,(m,a)=>"Your prize “"+tr(a)+"” has been delivered. Have a great day!"],
    [/^حدث خطأ \((.*)\)، يرجى المحاولة مجدداً\.$/,"An error occurred ($1), please try again."],
    [/^الثيم الحالي: (.+)$/,"Current theme: $1"]
   ];
-  const PART=[[/(\d+) نقطة/g,"$1 points"]];
+  const PART=[[/(\d+) نقطة/g,"$1 points"],[/،/g,","]];
   function tr(s){
     const t=s.trim();if(!t||!AR.test(t))return s;
     const lead=s.slice(0,s.indexOf(t)),trail=s.slice(s.indexOf(t)+t.length);
     if(D[t]!==undefined)return lead+D[t]+trail;
-    for(const [re,rep] of FULL){if(re.test(t))return lead+t.replace(re,rep)+trail}
-    let r=t;PART.forEach(([re,rep])=>{r=r.replace(re,rep)});
+    let r=t,hit=false;
+    for(const [re,rep] of FULL){if(re.test(t)){r=t.replace(re,rep);hit=true;break}}
+    if(hit&&!AR.test(r))return lead+r+trail;PART.forEach(([re,rep])=>{r=r.replace(re,rep)});
     for(const k of keys){if(r.indexOf(k)>-1)r=r.split(k).join(D[k])}
     return lead+r+trail;
   }
   const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
   const ATT=["placeholder","aria-label","title","alt"];
   const reg=new Set();let obs=null;
-  const I18N=window.I18N={lang:"ar",onChange:null,tr};
+  let L0="ar";try{L0=localStorage.getItem("tb-lang")||"ar"}catch(e){}
+  const I18N=window.I18N={lang:L0,onChange:null,tr};
   window.LOC=()=>I18N.lang==="en"?"en-US":"ar";
-  const skipNode=n=>{const p=n.parentElement;return !p||SKIP[p.tagName]||p.closest(".bb:not(.sys),.cx-r:not(.sys) .cx-t,.cx-q span,.cx-bar span,.notr")};
+  const skipNode=n=>{const p=n.parentElement;return !p||SKIP[p.tagName]||p.closest(".bb:not(.sys),.notr")};
   function doText(n){
     if(I18N.lang!=="en"||skipNode(n))return;
     const cur=n.data;if(!AR.test(cur))return;
@@ -107,7 +92,7 @@
       if(I18N.lang!=="en")return;
       obs.disconnect();
       ms.forEach(m=>{
-        if(m.type==="characterData"){m.target.__ar=undefined;doText(m.target)}
+        if(m.type==="characterData"){if(AR.test(m.target.data)){m.target.__ar=undefined;doText(m.target)}}
         else if(m.type==="attributes"){doEl(m.target)}
         else m.addedNodes.forEach(n=>scan(n));
       });
@@ -141,7 +126,7 @@
     document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-l]");if(b&&b.dataset.l)I18N.set(b.dataset.l)});
     let l="ar";try{l=localStorage.getItem("tb-lang")||"ar"}catch(e){}
     I18N.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";
-    if(l==="en")scan(document.body);
+    if(l==="en"){obs.disconnect();scan(document.body);watch()}
     paintToggles();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
