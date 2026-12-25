@@ -1,6 +1,7 @@
 (function(){
   const AR=/[\u0600-\u06FF]/;
   const D={
+"احجز الآن":"Book now","الموعد والدفع":"Time & payment","✨ حظك مضاعف في اللفة القادمة لأنك عميل دائم: خصم 20% بنسبة 50%، واستشوار مجاني 32%، وحلاقة مجانية 15%، والجائزة الكبرى 3%.":"✨ Double luck on your next spin as a regular: 20% off 50%, free blow-dry 32%, free haircut 15%, grand prize 3%.","المساعد الذكي":"Smart helper",
 "هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.":"These are base chances; the chance of the free haircut and the grand prize grows the more spins you make without winning them.",
 "المكافأة اليومية":"Daily reward","هدية أسبوعية":"Weekly gift","من":"of","نقاط":"Points","الهدية الأسبوعية القادمة":"Next weekly gift",
 "يوم متتالٍ":"day streak","مكافأة اليوم":"Today's reward","مكافأة الغد":"Tomorrow's reward","استلم المكافأة":"Claim reward","تم الاستلام ✓":"Claimed ✓","المكافأة التالية بعد":"Next reward in","حافظ على سلسلتك، متبقٍ":"Keep your streak, time left","مكافأة أسبوعية!":"Weekly reward!","تم الاستلام!":"Claimed!","اليوم":"Day","لاحقاً":"Later","حسناً":"OK",
