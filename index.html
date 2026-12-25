@@ -626,39 +626,6 @@ html body #dlp .dlbox{position:relative;width:min(340px,92vw);max-width:340px;pa
 .dlprog .bar i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
 .chip em{font-style:normal;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.72rem;font-weight:800;direction:ltr;display:inline-block}
 .chipnote{margin:8px 2px 0;font-size:.78rem;line-height:1.7;text-align:center}
-
-/* v5.9 */
-[hidden]{display:none!important}
-#rain{opacity:.38!important}#orbs{opacity:.45}
-body::before{content:"";position:fixed;inset:0;background:rgba(3,3,9,.5);z-index:-1;pointer-events:none}
-html body .hd,html body .nav,html body .card,html body .mb,html.gl body .hd,html.gl body .card,html.gl body .mb,html.gl body .nav{background:rgba(14,14,26,.9)!important}
-@media(max-width:480px){html{font-size:15px}.pill b{font-size:.78rem!important}}
-html body .mb{padding:12px 10px!important}
-#mHair,#mStyle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-html body .mb .mc{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:8px!important;margin:0!important;padding:14px 8px 10px!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(var(--a1c),.14),rgba(255,255,255,.03) 55%)!important}
-html body .mb .mc::before{display:none}
-html body .mb .mc:first-child{grid-column:1/-1;border:1px solid rgba(var(--a1c),.55)!important;background:linear-gradient(135deg,rgba(var(--a1c),.3),rgba(var(--a2c),.14))!important}
-.mc .mtx{flex:1;width:100%;min-width:0}.mc .mtx b{display:block;font-size:.92rem!important;line-height:1.5}
-.mc .mtx small{display:block;font-size:.7rem;color:var(--muted)}
-.mc .rt,html[dir] .mc .rt{justify-content:center}
-.mc .mpr{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
-html body .mc .tag{background:none!important;border:0!important;box-shadow:none!important;font-size:1.45rem;font-weight:900;color:var(--a1l);padding:0}
-html body .mc .bk{width:100%;padding:9px;border-radius:14px;background:linear-gradient(135deg,var(--a1),var(--a1d))!important;font-weight:800}
-.stps{background:none!important;border:0!important;box-shadow:none!important}
-.stp .os{font-size:.95rem;border-inline-start:4px solid var(--a1);padding-inline-start:10px}
-html body .svc{border-radius:16px!important}
-#seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:22px;background:rgba(14,14,26,.9)}
-#seg button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:16px;padding:8px 2px;font-size:.74rem}
-#seg button::before{font-size:1.35rem;content:"🎯"}#seg button:nth-child(2)::before{content:"🎡"}#seg button:nth-child(3)::before{content:"🎁"}#seg button:nth-child(4)::before{content:"🎮"}
-#seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2))!important;color:#fff}
-#t-rew .card{border-radius:24px!important;border-top:3px solid var(--a1)!important;margin-bottom:14px;animation:rin .4s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(12px)}}
-.lucky{margin:10px 0;padding:10px 12px;border-radius:16px;font-weight:800;line-height:1.8;text-align:center;font-size:.85rem;background:linear-gradient(135deg,rgba(245,192,38,.3),rgba(168,106,5,.25));border:1px solid #f5c026}
-#ai{position:fixed;inset-inline-end:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:7;width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:linear-gradient(135deg,var(--a1),var(--a2));font-size:1.6rem;box-shadow:0 8px 24px rgba(var(--a1c),.6);display:none}
-html[data-tab="menu"] #ai{display:block}.anon #ai{display:none!important}
-#aiP{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:grid;place-items:end center}
-#aiP>div{width:min(460px,100%);max-height:85vh;overflow:auto;background:#14161f;border-radius:26px 26px 0 0;padding:18px}
-#aiP button{margin:4px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#1e2230;color:var(--text);font-family:inherit;font-weight:700}
 </style>
 </head>
 <body class="anon">
@@ -725,7 +692,7 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
     <section id="t-order" hidden>
       <div class="seg" id="oSeg"><button data-o="new" class="on">طلب جديد</button><button data-o="mine">طلباتي</button></div>
       <div id="oNew">
-        <div class="stps" id="stps"><button data-p="1" class="on"><i>1</i><span>الخدمة</span></button><button data-p="2"><i>2</i><span>الموعد والدفع</span></button></div>
+        <div class="stps" id="stps"><button data-p="1" class="on"><i>1</i><span>الخدمة</span></button><button data-p="2"><i>2</i><span>الموعد</span></button><button data-p="3"><i>3</i><span>الدفع</span></button></div>
         <select id="oH" hidden></select><select id="oS" hidden></select><input type="date" id="oD" hidden>
         <div class="stp" data-s="1">
           <div class="os">الحلاقة</div><div class="svl" id="svHair"></div>
@@ -740,6 +707,8 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
           <label class="f">أو اختر وقتاً آخر</label>
           <div class="tpick" id="tPick"><select id="tH" aria-label="hour"></select><b>:</b><select id="tM" aria-label="minute"></select><div class="ap notr"><button type="button" data-a="am">صباحًا</button><button type="button" data-a="pm">مساءً</button></div></div>
           <input type="hidden" id="oT">
+        </div>
+        <div class="stp" data-s="3" hidden>
           <div class="opts">
             <label class="opt"><input type="radio" name="pay" value="v" checked><img class="payl" src="vfcash.webp" alt="" width="40" height="40">فودافون كاش</label>
             <label class="opt"><input type="radio" name="pay" value="c">كاش بعد الحلاقة</label>
@@ -779,7 +748,7 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
           <p class="sub" id="qInfo" style="text-align:center"></p>
           <button class="btn go" id="spin"></button>
         </div>
-        <div class="card"><h2>الجوائز المتاحة</h2><div class="lucky" id="lucky" hidden>✨ حظك مضاعف في اللفة القادمة لأنك عميل دائم: خصم 20% بنسبة 50%، واستشوار مجاني 32%، وحلاقة مجانية 15%، والجائزة الكبرى 3%.</div><div class="chips" id="chips"></div><p class="sub chipnote" id="wNote" hidden>هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.</p></div>
+        <div class="card"><h2>الجوائز المتاحة</h2><div class="chips" id="chips"></div><p class="sub chipnote" id="wNote" hidden>هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.</p></div>
       </div>
       <div id="s-mine" hidden><div class="card" id="prizes"></div></div>
       <div id="s-games" hidden><div id="clipRoot"></div></div>
@@ -927,13 +896,13 @@ function buildTPick(){
 function applyTPick(){const h=$("tH").value,m=$("tM").value,ap=document.querySelector("#tPick .ap .on");if(!h||!ap)$("oT").value="";else{let H=(+h)%12;if(ap.dataset.a==="pm")H+=12;$("oT").value=String(H).padStart(2,"0")+":"+(m||"00")}syncOrderUI()}
 function syncPick(){const t=$("oT").value;if(!t)return;const p=t.split(":"),h=+p[0],mm=String(+p[1]||0).padStart(2,"0");$("tH").value=String(h%12||12);if(![...$("tM").options].some(o=>o.value===mm)){const op=document.createElement("option");op.textContent=mm;$("tM").appendChild(op)}$("tM").value=mm;document.querySelectorAll("#tPick .ap button").forEach(x=>x.classList.toggle("on",x.dataset.a===(h>=12?"pm":"am")))}
 function buildOrderUI(){buildTPick();
-  const mk=(arr,box,sel)=>{const el=$(box);el.innerHTML="";arr.slice().sort((a,b)=>(b.p??-1)-(a.p??-1)).forEach(x=>{const b=document.createElement("button");b.type="button";b.className="svc";b.dataset.id=x.id;b.dataset.sel=sel;
+  const mk=(arr,box,sel)=>{const el=$(box);el.innerHTML="";arr.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="svc";b.dataset.id=x.id;b.dataset.sel=sel;
     b.innerHTML='<span class="si"><img src="icons/'+SVI[x.id]+'.png" alt="" width="44" height="44"></span><span class="stx"><span class="sn"></span><span class="rt" hidden></span></span><span class="sp"></span>';
     b.querySelector(".sn").textContent=x.n;b.querySelector(".sp").textContent=x.p==null?"السعر عند الصالون":x.p+" جنيه";
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.9";
+const APP_VER="5.8";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -964,7 +933,7 @@ async function sendRate(){
 function ordStep(n){
   oStep=n;document.querySelectorAll("#oNew .stp").forEach(e=>e.hidden=+e.dataset.s!==n);
   document.querySelectorAll("#stps button").forEach(b=>{const k=+b.dataset.p;b.classList.toggle("on",k===n);b.classList.toggle("dn",k<n)});
-  $("oBack").hidden=n===1;$("oNext").hidden=n===2;$("oGo").hidden=n!==2;$("oErr").textContent="";scrollTo({top:0,behavior:"smooth"});
+  $("oBack").hidden=n===1;$("oNext").hidden=n===3;$("oGo").hidden=n!==3;$("oErr").textContent="";scrollTo({top:0,behavior:"smooth"});
 }
 function ordNext(){
   if(oStep===1){const o=orderTotal();if(!o.h&&!o.t){$("oErr").textContent="يرجى اختيار خدمة واحدة على الأقل.";return}}
@@ -1054,7 +1023,7 @@ async function togglePrize(p){
 }
 function buildMenu(){
   [[HAIR,"mHair","oH"],[STYLE,"mStyle","oS"]].forEach(([arr,id,sel])=>{
-    arr.slice().sort((a,b)=>(b.p??-1)-(a.p??-1)).forEach(x=>{
+    arr.forEach(x=>{
       const d=document.createElement("div");d.className="mc"+(x.old?" hot":"");d.dataset.id=x.id;
       d.innerHTML='<div class="mic"><img src="icons/'+SVI[x.id]+'.png" alt="" width="60" height="60"></div><div class="mtx"><b></b><div class="rt" hidden></div><small></small></div><div class="mpr"><span class="tag"></span><button class="bk">احجز الآن</button></div>';
       d.querySelector("b").textContent=x.n;
@@ -1125,7 +1094,6 @@ function render(){
   if(!has)return;
   const u=auth.currentUser;$("verify").hidden=!u||!u.email||u.emailVerified;
   renderPrices();
-  document.documentElement.dataset.tab=tab;$("lucky").hidden=!(kind==="v"&&s.luck>0);
   setNum($("hN"),s.np);setNum($("hV"),s.vp);
   if(tab!==lastTab){if(lastTab!=="chat")prevTab=lastTab;if(tab==="chat"&&!chatPushed){try{history.pushState({tbc:1},"");chatPushed=true}catch(e){}}lastTab=tab}
   document.documentElement.classList.toggle("chatfull",tab==="chat");
@@ -1335,8 +1303,7 @@ async function spin(){
   ac();spinning=true;$("res").textContent="";$("spin").disabled=true;
   const boosted=kind==="v"&&s.boost>0;
   const recent=s.prizes.some(p=>p.name===GRAND&&Date.now()-new Date(p.day+"T00:00:00")<60*864e5);
-  const L=W.list,N=L.length,SEG=360/N,upd={[W.key]:increment(-W.cost)},lucky=kind==="v"&&s.luck>0;
-  const LUCK={"خصم 20%":50,"استشوار مجاني":32,"حلاقة مجانية":15,[GRAND]:3};
+  const L=W.list,N=L.length,SEG=360/N,upd={[W.key]:increment(-W.cost)};
   const pickW=(ids,wf)=>{const ws=ids.map(wf),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot,j=0;while(j<ids.length-1&&r>=ws[j]){r-=ws[j];j++}return ids[j]};
   let i;
   if(kind==="n"){
@@ -1348,10 +1315,9 @@ async function spin(){
     const sc=used+1;upd.sc=sc;upd.sr=sc>=MAXSPIN?Date.now()+30*864e5:0;
   }else{
     const vk=s.vk||0,f=Math.min(2.5,1+.1*vk),isFree=p=>!!p.big;
-    i=pickW(L.map((p,j)=>j),j=>{const p=L[j];if(lucky)return p.grand&&recent?0:(LUCK[p.n]||0);let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
+    i=pickW(L.map((p,j)=>j),j=>{const p=L[j];let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
     upd.vk=isFree(L[i])?0:Math.min(50,vk+1);
     if(boosted)upd.boost=s.boost-1;
-    if(lucky)upd.luck=increment(-1);
   }
   const p=L[i],b=writeBatch(db);
   b.update(doc(db,"users",uid),upd);
@@ -1571,25 +1537,6 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("inst").style.display=""});$("inst").onclick=async()=>{if(inst){inst.prompt();inst=null;$("inst").style.display="none"}};
 setTimeout(()=>{if(!authReady){authReady=true;render()}},flagged?24000:8000);setTimeout(()=>{giveUp=true;render()},flagged?25000:10000);
 document.querySelectorAll("#t-acc details.ac").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll("#t-acc details.ac").forEach(o=>{if(o!==d)o.open=false})}));
-
-/* haircut helper: a rule-based advisor that runs on the device */
-(function(){
- const fab=document.createElement("button");fab.id="ai";fab.type="button";fab.className="notr";fab.textContent="🤖";fab.setAttribute("aria-label","المساعد الذكي");document.body.appendChild(fab);
- const Q=[["ما شكل وجهك؟","Your face shape?",[["دائري","Round"],["بيضاوي","Oval"],["مربع","Square"],["طويل","Long"]]],
-  ["ما نوع شعرك؟","Your hair type?",[["ناعم","Straight"],["متموّج","Wavy"],["مجعّد","Curly"],["خفيف","Thin"]]],
-  ["ما الأسلوب الذي تفضله؟","Preferred style?",[["عملي","Low effort"],["رسمي","Formal"],["عصري","Trendy"]]]];
- const FACE=[["ارفع الشعر من الأعلى مع تدريج قصير على الجانبين ليبدو الوجه أطول.","Add height on top with short faded sides to lengthen the face."],["يناسبك معظم القصات، ومنها القصة الكلاسيكية الجانبية.","Most cuts suit you, including a classic side part."],["قصة قصيرة محددة الحواف أو Crew Cut تبرز ملامحك.","A sharp short cut or crew cut highlights your features."],["اترك الجانبين أطول قليلاً وتجنّب الارتفاع الزائد، مع غرة أمامية.","Keep the sides a bit longer, avoid height, and try a fringe."]];
- const HAIR_T=[["الشعر الناعم مناسب للتسريحة الخلفية أو الجانبية.","Straight hair works well slicked back or parted."],["التموّج يبدو رائعاً مع طول متوسط من الأعلى.","Waves look great with medium length on top."],["التدريج الجانبي مع ترك التجعيدات من الأعلى خيار ممتاز.","A fade with curls left on top is excellent."],["القصات القصيرة المدرّجة تجعل الشعر يبدو أكثف.","Short textured cuts make hair look fuller."]];
- let ans=[],el=null;const en=()=>window.I18N&&I18N.lang==="en",t=p=>p[en()?1:0];
- function draw(){const box=el.firstChild;box.innerHTML="";const add=(tag,txt,fn)=>{const x=document.createElement(tag);x.textContent=txt;if(fn)x.onclick=fn;box.appendChild(x);return x};
-  add("h3",t(["مساعد قصات الشعر","Haircut helper"]));
-  if(ans.length<3){const q=Q[ans.length];add("p",t(q));q[2].forEach((o,i)=>add("button",t(o),()=>{ans.push(i);draw()}))}
-  else{const cut=ans[2]===2?["d","تدريج الشعر 3D","3D fade"]:["r","حلاقة شعر كلاسيك","Classic haircut"];
-   add("p",t(FACE[ans[0]]));add("p",t(HAIR_T[ans[1]]));add("h3",t(["نرشّح لك: "+cut[1],"We suggest: "+cut[2]]));
-   add("button",t(["احجز هذه الخدمة","Book it"]),()=>{el.remove();book("oH",cut[0])});add("button",t(["إعادة","Start again"]),()=>{ans=[];draw()})}
-  add("button",t(["إغلاق","Close"]),()=>el.remove())}
- fab.onclick=()=>{ans=[];el=document.createElement("div");el.id="aiP";el.className="notr";el.innerHTML="<div></div>";el.onclick=e=>{if(e.target===el)el.remove()};document.body.appendChild(el);draw()};
-})();
 buildMenu();buildWheel();renderTotal();render();
 </script>
 <script src="clipper.js"></script>
