@@ -626,7 +626,9 @@ html body #dlp .dlbox{position:relative;width:min(340px,92vw);max-width:340px;pa
 .dlprog .bar i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2))}
 .chip em{font-style:normal;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.72rem;font-weight:800;direction:ltr;display:inline-block}
 .chipnote{margin:8px 2px 0;font-size:.78rem;line-height:1.7;text-align:center}
+
 </style>
+<link rel="stylesheet" href="v6.css">
 </head>
 <body class="anon">
 <div id="splash"><div class="sp-in">
@@ -692,7 +694,7 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
     <section id="t-order" hidden>
       <div class="seg" id="oSeg"><button data-o="new" class="on">طلب جديد</button><button data-o="mine">طلباتي</button></div>
       <div id="oNew">
-        <div class="stps" id="stps"><button data-p="1" class="on"><i>1</i><span>الخدمة</span></button><button data-p="2"><i>2</i><span>الموعد</span></button><button data-p="3"><i>3</i><span>الدفع</span></button></div>
+        <div class="stps" id="stps"><button data-p="1" class="on"><i>1</i><span>الخدمة</span></button><button data-p="2"><i>2</i><span>الموعد والدفع</span></button></div>
         <select id="oH" hidden></select><select id="oS" hidden></select><input type="date" id="oD" hidden>
         <div class="stp" data-s="1">
           <div class="os">الحلاقة</div><div class="svl" id="svHair"></div>
@@ -707,8 +709,6 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
           <label class="f">أو اختر وقتاً آخر</label>
           <div class="tpick" id="tPick"><select id="tH" aria-label="hour"></select><b>:</b><select id="tM" aria-label="minute"></select><div class="ap notr"><button type="button" data-a="am">صباحًا</button><button type="button" data-a="pm">مساءً</button></div></div>
           <input type="hidden" id="oT">
-        </div>
-        <div class="stp" data-s="3" hidden>
           <div class="opts">
             <label class="opt"><input type="radio" name="pay" value="v" checked><img class="payl" src="vfcash.webp" alt="" width="40" height="40">فودافون كاش</label>
             <label class="opt"><input type="radio" name="pay" value="c">كاش بعد الحلاقة</label>
@@ -748,7 +748,7 @@ new MutationObserver(function(){var now=root.classList.contains("aw");
           <p class="sub" id="qInfo" style="text-align:center"></p>
           <button class="btn go" id="spin"></button>
         </div>
-        <div class="card"><h2>الجوائز المتاحة</h2><div class="chips" id="chips"></div><p class="sub chipnote" id="wNote" hidden>هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.</p></div>
+        <div class="card"><h2>الجوائز المتاحة</h2><div class="lucky" id="lucky" hidden>✨ حظك مضاعف في اللفة القادمة لأنك عميل دائم: خصم 20% بنسبة 50%، واستشوار مجاني 32%، وحلاقة مجانية 15%، والجائزة الكبرى 3%.</div><div class="chips" id="chips"></div><p class="sub chipnote" id="wNote" hidden>هذه النسب أساسية، وتزيد فرصة الحلاقة المجانية والجائزة الكبرى كلما زاد عدد لفاتك دون ربحهما.</p></div>
       </div>
       <div id="s-mine" hidden><div class="card" id="prizes"></div></div>
       <div id="s-games" hidden><div id="clipRoot"></div></div>
@@ -896,13 +896,13 @@ function buildTPick(){
 function applyTPick(){const h=$("tH").value,m=$("tM").value,ap=document.querySelector("#tPick .ap .on");if(!h||!ap)$("oT").value="";else{let H=(+h)%12;if(ap.dataset.a==="pm")H+=12;$("oT").value=String(H).padStart(2,"0")+":"+(m||"00")}syncOrderUI()}
 function syncPick(){const t=$("oT").value;if(!t)return;const p=t.split(":"),h=+p[0],mm=String(+p[1]||0).padStart(2,"0");$("tH").value=String(h%12||12);if(![...$("tM").options].some(o=>o.value===mm)){const op=document.createElement("option");op.textContent=mm;$("tM").appendChild(op)}$("tM").value=mm;document.querySelectorAll("#tPick .ap button").forEach(x=>x.classList.toggle("on",x.dataset.a===(h>=12?"pm":"am")))}
 function buildOrderUI(){buildTPick();
-  const mk=(arr,box,sel)=>{const el=$(box);el.innerHTML="";arr.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="svc";b.dataset.id=x.id;b.dataset.sel=sel;
+  const mk=(arr,box,sel)=>{const el=$(box);el.innerHTML="";arr.slice().sort((a,b)=>(b.p??-1)-(a.p??-1)).forEach(x=>{const b=document.createElement("button");b.type="button";b.className="svc";b.dataset.id=x.id;b.dataset.sel=sel;
     b.innerHTML='<span class="si"><img src="icons/'+SVI[x.id]+'.png" alt="" width="44" height="44"></span><span class="stx"><span class="sn"></span><span class="rt" hidden></span></span><span class="sp"></span>';
     b.querySelector(".sn").textContent=x.n;b.querySelector(".sp").textContent=x.p==null?"السعر عند الصالون":x.p+" جنيه";
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.8";
+const APP_VER="6.0";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -933,7 +933,7 @@ async function sendRate(){
 function ordStep(n){
   oStep=n;document.querySelectorAll("#oNew .stp").forEach(e=>e.hidden=+e.dataset.s!==n);
   document.querySelectorAll("#stps button").forEach(b=>{const k=+b.dataset.p;b.classList.toggle("on",k===n);b.classList.toggle("dn",k<n)});
-  $("oBack").hidden=n===1;$("oNext").hidden=n===3;$("oGo").hidden=n!==3;$("oErr").textContent="";scrollTo({top:0,behavior:"smooth"});
+  $("oBack").hidden=n===1;$("oNext").hidden=n===2;$("oGo").hidden=n!==2;$("oErr").textContent="";scrollTo({top:0,behavior:"smooth"});
 }
 function ordNext(){
   if(oStep===1){const o=orderTotal();if(!o.h&&!o.t){$("oErr").textContent="يرجى اختيار خدمة واحدة على الأقل.";return}}
@@ -1023,7 +1023,7 @@ async function togglePrize(p){
 }
 function buildMenu(){
   [[HAIR,"mHair","oH"],[STYLE,"mStyle","oS"]].forEach(([arr,id,sel])=>{
-    arr.forEach(x=>{
+    arr.slice().sort((a,b)=>(b.p??-1)-(a.p??-1)).forEach(x=>{
       const d=document.createElement("div");d.className="mc"+(x.old?" hot":"");d.dataset.id=x.id;
       d.innerHTML='<div class="mic"><img src="icons/'+SVI[x.id]+'.png" alt="" width="60" height="60"></div><div class="mtx"><b></b><div class="rt" hidden></div><small></small></div><div class="mpr"><span class="tag"></span><button class="bk">احجز الآن</button></div>';
       d.querySelector("b").textContent=x.n;
@@ -1094,6 +1094,7 @@ function render(){
   if(!has)return;
   const u=auth.currentUser;$("verify").hidden=!u||!u.email||u.emailVerified;
   renderPrices();
+  document.documentElement.dataset.tab=tab;$("lucky").hidden=!(kind==="v"&&s.luck>0);
   setNum($("hN"),s.np);setNum($("hV"),s.vp);
   if(tab!==lastTab){if(lastTab!=="chat")prevTab=lastTab;if(tab==="chat"&&!chatPushed){try{history.pushState({tbc:1},"");chatPushed=true}catch(e){}}lastTab=tab}
   document.documentElement.classList.toggle("chatfull",tab==="chat");
@@ -1303,7 +1304,8 @@ async function spin(){
   ac();spinning=true;$("res").textContent="";$("spin").disabled=true;
   const boosted=kind==="v"&&s.boost>0;
   const recent=s.prizes.some(p=>p.name===GRAND&&Date.now()-new Date(p.day+"T00:00:00")<60*864e5);
-  const L=W.list,N=L.length,SEG=360/N,upd={[W.key]:increment(-W.cost)};
+  const L=W.list,N=L.length,SEG=360/N,upd={[W.key]:increment(-W.cost)},lucky=kind==="v"&&s.luck>0;
+  const LUCK={"خصم 20%":50,"استشوار مجاني":32,"حلاقة مجانية":15,[GRAND]:3};
   const pickW=(ids,wf)=>{const ws=ids.map(wf),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot,j=0;while(j<ids.length-1&&r>=ws[j]){r-=ws[j];j++}return ids[j]};
   let i;
   if(kind==="n"){
@@ -1315,9 +1317,10 @@ async function spin(){
     const sc=used+1;upd.sc=sc;upd.sr=sc>=MAXSPIN?Date.now()+30*864e5:0;
   }else{
     const vk=s.vk||0,f=Math.min(2.5,1+.1*vk),isFree=p=>!!p.big;
-    i=pickW(L.map((p,j)=>j),j=>{const p=L[j];let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
+    i=pickW(L.map((p,j)=>j),j=>{const p=L[j];if(lucky)return p.grand&&recent?0:(LUCK[p.n]||0);let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
     upd.vk=isFree(L[i])?0:Math.min(50,vk+1);
     if(boosted)upd.boost=s.boost-1;
+    if(lucky)upd.luck=increment(-1);
   }
   const p=L[i],b=writeBatch(db);
   b.update(doc(db,"users",uid),upd);
@@ -1537,8 +1540,11 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("inst").style.display=""});$("inst").onclick=async()=>{if(inst){inst.prompt();inst=null;$("inst").style.display="none"}};
 setTimeout(()=>{if(!authReady){authReady=true;render()}},flagged?24000:8000);setTimeout(()=>{giveUp=true;render()},flagged?25000:10000);
 document.querySelectorAll("#t-acc details.ac").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll("#t-acc details.ac").forEach(o=>{if(o!==d)o.open=false})}));
+
 buildMenu();buildWheel();renderTotal();render();
 </script>
 <script src="clipper.js"></script>
+<script>window.TB_CFG={apiKey:"AIzaSyAN2seN9XSeyBlNoDSng95Gc8LCywGBOH8",authDomain:"thebanger-78690.firebaseapp.com",projectId:"thebanger-78690",storageBucket:"thebanger-78690.firebasestorage.app",messagingSenderId:"990045262850",appId:"1:990045262850:web:0dde71eee16f1017a8031b"}</script>
+<script src="v6.js"></script>
 </body>
 </html>
