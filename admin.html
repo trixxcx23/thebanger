@@ -779,7 +779,6 @@ function pointsModal(uid){
   body.append(E("p","sub","اختر الخدمة التي أنجزها العميل"+(early?" (تشمل مكافأة العودة المبكرة +10)":"")+(done?" — سُجّلت خدمة اليوم بالفعل":"")));
   let close=null;
   SV.forEach(sv=>{const add=sv.p+(early?10:0),b=E("button","tile");b.disabled=done;b.append(E("b","",sv.n),E("span","","+"+add+" نقطة VIP"+(sv.b?" + حظ مضاعف":"")));b.onclick=()=>applyService(uid,sv,add,close);body.append(b)});
-  if(openDisc(uid).length){const l=E("label","sub"),c=E("input");c.type="checkbox";c.id="udisc";c.checked=true;l.append(c,document.createTextNode(" تم استخدام الخصم ("+openDisc(uid).map(p=>p.name).join("، ")+")"));body.prepend(l)}
   body.append(E("p","sub","تعديل يدوي للنقاط"));
   const row=E("div","row"),sel=E("select"),num=E("input");
   sel.innerHTML='<option value="vp">نقاط VIP</option><option value="np">نقاط عادية</option>';num.type="number";num.placeholder="مثال: 20 أو -20";num.style.margin="0";
@@ -787,13 +786,10 @@ function pointsModal(uid){
   row.append(sel,num,ab);body.append(row);
   close=modal("إضافة نقاط",body,[{t:"إغلاق"}]);
 }
-const openDisc=uid=>prizes.filter(p=>p.uid===uid&&!p.used&&/^خصم/.test(p.name)&&(p.act||p.spent));
 async function applyService(uid,sv,add,close){
   try{
-    const cu=users[uid]||{},gap=cu.lastSvc?(Date.now()-Date.parse(cu.lastSvc))/864e5:999,regular=gap>=10&&gap<=31,cb=document.getElementById("udisc"),useD=!!(cb&&cb.checked);
-    const upd={vp:increment(add),lastSvc:todayS()};if(regular)upd.luck=1;if(sv.b)upd.boost=increment(1);
+    const upd={vp:increment(add),lastSvc:todayS()};if(sv.b)upd.boost=increment(1);
     await updateDoc(doc(db,"users",uid),upd);
-    if(useD)for(const p of openDisc(uid))await updateDoc(doc(db,"prizes",p.id),{used:true});
     await sendMsg(uid,"تمت إضافة "+add+" نقطة VIP إلى رصيدك بعد خدمة «"+sv.n+"». شكراً لزيارتك!",true);
     let rvErr="";try{await setDoc(doc(collection(db,"reviews")),{uid,name:(users[uid]&&users[uid].name)||"",task:sv.n,svIds:RV[sv.n]||[],done:false,ts:Date.now()})}catch(e){rvErr=e.code||"خطأ"}
     toast(rvErr?"تمت إضافة "+add+" نقطة، لكن تعذّر إرسال طلب التقييم ("+rvErr+"). انشر قواعد Firestore الجديدة.":"تمت إضافة "+add+" نقطة");close&&close();
