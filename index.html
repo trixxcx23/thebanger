@@ -845,7 +845,7 @@ const TASKS=[
  {id:1,t:"حلاقة",p:50},
  {id:3,t:"حلاقة + استشوار في الزيارة نفسها",p:110,b:1,d:"نقاط أكثر، وحظ مضاعف في الدوران القادم على عجلة VIP"}
 ];
-const NCOST=50,VCOST=100,LIMIT_ON=true,MAXSPIN=5,GRAND="حلاقة + استشوار مجاناً";
+const NCOST=50,VCOST=120,LIMIT_ON=true,MAXSPIN=5,GRAND="حلاقة + استشوار مجاناً";
 const TA={n:"حاول مجدداً",l:["حاول","مجدداً"],w:29,none:1};
 const WH={
  n:{cost:NCOST,key:"np",list:[
@@ -853,10 +853,10 @@ const WH={
   {n:"خصم 10%",l:["خصم 10%"],w:3,ci:2},TA,
   {n:"خصم 20%",l:["خصم 20%"],w:1,ci:3},TA]},
  v:{cost:VCOST,key:"vp",list:[
-  {n:"خصم 5%",l:["خصم 5%"],w:32,ci:0,vc:4},
-  {n:"خصم 10%",l:["خصم 10%"],w:32,ci:2,vc:0},
-  {n:"خصم 20%",l:["خصم 20%"],w:22,ci:2,vc:1},
-  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:20,ci:1,vc:2},
+  {n:"خصم 5%",l:["خصم 5%"],w:34,ci:0,vc:4},
+  {n:"خصم 10%",l:["خصم 10%"],w:28,ci:2,vc:0},
+  {n:"خصم 20%",l:["خصم 20%"],w:20,ci:2,vc:1},
+  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:13,ci:1,vc:2},
   {n:"حلاقة مجانية",l:["حلاقة","مجانية"],w:4,ci:3,vc:3,big:1},
   {n:GRAND,l:["حلاقة +","استشوار"],w:1,ci:4,big:1,grand:1}]}
 };
@@ -902,7 +902,7 @@ function buildOrderUI(){buildTPick();
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.7";
+const APP_VER="5.8";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -1049,23 +1049,25 @@ const VF=["#4a0f24","#10294a","#241b08","#35200a","#2a1744"];
 function buildWheel(){
   const L=WH[kind].list,N=L.length,SEG=360/N,V=kind==="v";
   const ww=$("ww");ww.classList.toggle("vip",V);ww.parentElement.classList.toggle("vipcard",V);
-  let h='<defs><radialGradient id="gl" cx="30%" cy="20%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".7" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>';
-  if(V)h+='<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#e2b13c"/><stop offset=".65" stop-color="#8a5a12"/><stop offset="1" stop-color="#f7d774"/></linearGradient><radialGradient id="gsl" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#d4a017"/></radialGradient><radialGradient id="stud" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe28a"/><stop offset="1" stop-color="#b8791c"/></radialGradient>';
-  else h+='<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rim1)"/><stop offset=".5" style="stop-color:var(--rim2)"/><stop offset="1" style="stop-color:var(--rim3)"/></linearGradient>';
-  h+='</defs>';
-  if(V)h+='<circle cx="160" cy="160" r="158" fill="url(#gold)"/><circle cx="160" cy="160" r="148" fill="#1a1206" stroke="#fff1b8" stroke-opacity=".55"/><circle cx="160" cy="160" r="145" fill="#0b0805"/>';
-  else h+='<circle cx="160" cy="160" r="157" fill="url(#rim)"/><circle cx="160" cy="160" r="146" fill="#0b0716"/>';
-  L.forEach((p,i)=>{h+='<path d="'+slice(i,N,V?140:138)+'" '+(V?'fill="'+(p.grand?"url(#gsl)":VF[p.vc])+'" stroke="#d4a017" stroke-width="1.6"':'style="fill:var(--'+(p.none?"sn":"s"+p.ci)+')" stroke="#0b0716" stroke-width="2"')+'/>'});
-  h+='<circle cx="160" cy="160" r="138" fill="url(#rg)"/><circle cx="160" cy="160" r="138" fill="url(#gl)"/><circle cx="160" cy="160" r="139" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/>';
-  if(V)h+='<circle cx="160" cy="160" r="64" fill="none" stroke="#d4a017" stroke-opacity=".45"/>';
+  const RR=140,rimC=V?["#fff3b8","#f2c13a","#a8730f","#f7d774","#8a5a12"]:["#f6f8ff","#aeb6cc","#5b6480","#dfe4f2","#3a4156"];
+  let h='<defs>'
+   +'<radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".55" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+   +'<radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></radialGradient>'
+   +'<radialGradient id="gl" cx="30%" cy="18%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+   +'<linearGradient id="rimg" x1="0" y1="0" x2="1" y2="1">'+rimC.map((c,i)=>'<stop offset="'+(i/4)+'" stop-color="'+c+'"/>').join("")+'</linearGradient>'
+   +'<radialGradient id="pin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="'+(V?"#ffe08a":"#d6dcec")+'"/><stop offset="1" stop-color="'+(V?"#9a6a14":"#5a6480")+'"/></radialGradient>'
+   +'<radialGradient id="hub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="'+(V?"#fff3b8":"#fff")+'"/><stop offset=".6" stop-color="'+(V?"#e2b13c":"#aeb6cc")+'"/><stop offset="1" stop-color="'+(V?"#8a5a12":"#4a5270")+'"/></radialGradient>'
+   +(V?'<radialGradient id="gsl" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#d4a017"/></radialGradient>':"")
+   +'</defs>';
+  h+='<circle cx="160" cy="160" r="159.5" fill="#05060b"/><circle cx="160" cy="160" r="158" fill="url(#rimg)"/><circle cx="160" cy="160" r="157" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="160" cy="160" r="144" fill="#0a0c14" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>';
+  L.forEach((p,i)=>{h+='<path d="'+slice(i,N,RR)+'" '+(V?'fill="'+(p.grand?"url(#gsl)":VF[p.vc])+'"':'style="fill:var(--'+(p.none?"sn":"s"+p.ci)+')"')+' stroke="rgba(0,0,0,.35)" stroke-width="1"/>'});
+  h+='<circle cx="160" cy="160" r="'+RR+'" fill="url(#rg)"/><circle cx="160" cy="160" r="'+RR+'" fill="url(#eg)"/><circle cx="160" cy="160" r="'+RR+'" fill="url(#gl)"/>';
+  for(let i=0;i<N;i++){const a=pt(i*SEG,34),b=pt(i*SEG,RR);h+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/>'}
   L.forEach((p,i)=>{const a=i*SEG+SEG/2,fl=a>90&&a<270,two=p.l.length>1,g=V&&p.grand;h+='<text transform="rotate('+(fl?a+180:a)+' 160 160)" y="'+(fl?(two?243:260):(two?62:72))+'" text-anchor="middle" fill="'+(g?"#2a1700":V?"#ffe9a0":"#fff")+'" stroke="'+(g?"#fff1b8":V?"#1a1206":"#0b0716")+'" stroke-width="'+(g?2.2:3.2)+'" paint-order="stroke" font-size="'+Math.max(11,(V?14:15)-Math.max(0,p.l.reduce((m,x)=>Math.max(m,x.length),0)-9)*.5).toFixed(1)+'" font-weight="800" font-family="Cairo,Tajawal,system-ui,sans-serif">'+p.l.map((x,j)=>'<tspan x="160" dy="'+(j?17:0)+'">'+x+'</tspan>').join("")+'</text>'});
-  if(V){
-    for(let i=0;i<20;i++){const q=pt(i*18+9,153);h+='<circle class="gs'+(i%2)+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.2" fill="url(#stud)" stroke="#6b4a10" stroke-width=".8"/>'}
-    h+='<circle cx="160" cy="160" r="27" fill="url(#gold)" stroke="#fff1b8" stroke-width="2"/><path d="M146 168L146 152L153 159L160 147L167 159L174 152L174 168Z" fill="#2a1700"/><circle cx="160" cy="171" r="2.2" fill="#2a1700"/>';
-  }else{
-    for(let i=0;i<12;i++){const q=pt(i*30+15,151.5);h+='<circle class="b'+(i%2)+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" style="fill:var(--'+(i%2?"a3":"a1")+')"/>'}
-    h+='<circle cx="160" cy="160" r="20" style="fill:var(--sn);stroke:var(--a1)" stroke-width="3"/><circle cx="160" cy="160" r="8" style="fill:var(--a1)"/>';
-  }
+  for(let i=0;i<N;i++){const q=pt(i*SEG,141.5);h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.6" fill="url(#pin)" stroke="rgba(0,0,0,.45)" stroke-width=".7"/>'}
+  for(let i=0;i<24;i++){const q=pt(i*15+7.5,151);h+='<circle class="b'+(i%2)+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.7" fill="'+(V?"#fff6c8":"#fff")+'"/>'}
+  h+='<circle cx="160" cy="160" r="32" fill="url(#hub)" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/><circle cx="160" cy="160" r="24" fill="#0d0f18" stroke="rgba(255,255,255,.28)"/>';
+  h+='<g stroke="'+(V?"#f5d56a":"#e8ecf8")+'" stroke-width="3" stroke-linecap="round" fill="none"><path d="M152 150L167 166M168 150L153 166"/><circle cx="150" cy="170" r="4"/><circle cx="170" cy="170" r="4"/></g>';
   const w=$("wheel");w.style.transform="rotate(0deg)";rot=0;w.innerHTML=h;
   $("chips").innerHTML="";$("wNote").hidden=!V;
   L.filter((p,i)=>!p.none&&L.findIndex(q=>q.n===p.n)===i).forEach(p=>{const c=document.createElement("div");c.className="chip"+(p.grand?" g":"");c.innerHTML='<i></i><span></span>';c.querySelector("i").style.background=V?(p.grand?"#e2b13c":VF[p.vc]):"var(--s"+p.ci+")";c.querySelector("span").textContent=p.n+(p.grand?" (الجائزة الكبرى)":"");if(V){const tot=L.reduce((a,x)=>a+x.w,0),em=document.createElement("em");em.textContent=+(p.w/tot*100).toFixed(1)+"%";c.appendChild(em)}$("chips").appendChild(c)});
@@ -1246,19 +1248,32 @@ function renderWheelBtn(){
   $("boost").hidden=!(kind==="v"&&s.boost>0);
   $("qInfo").textContent=kind==="v"?"عجلة VIP بلا حد للفات، وجوائزها بلا مهلة.":(lock?"تتجدد لفاتك المجانية بعد "+Math.max(1,Math.ceil((q.until-Date.now())/864e5))+" يوماً.":(LIMIT_ON?"اللفات المجانية المتاحة: "+q.left+" من "+MAXSPIN+"، وخصم مضمون خلال كل "+MAXSPIN+" لفات، وجوائزها صالحة 7 أيام.":"اللفات المجانية بلا حد حالياً، وجوائزها صالحة 7 أيام."));
 }
+/* elastic spin: a long, gentle slowdown, a small overshoot, then a soft settle back onto the prize */
+function makeBez(x1,y1,x2,y2){
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let i=0;i<24;i++){const v=X(t);if(Math.abs(v-x)<1e-6)break;if(v<x)lo=t;else hi=t;t=(lo+hi)/2}return Y(t)};
+}
+const SPIN_A=[.2,.4,.3,1],SPIN_B=[.4,0,.2,1],SPLIT=.86;
+const bzA=makeBez(...SPIN_A),bzB=makeBez(...SPIN_B);
 function animate(target,dur,done){
   const a0=rot,SEG=360/WH[kind].list.length,ptr=$("ptr"),w=$("wheel"),t0=performance.now();let last=-1,fin=false,lastF=0;
-  const ease=k=>1-Math.pow(1-k,4);
+  const ov=reduce?0:Math.min(5,SEG*.16),peak=target+ov;
+  const angle=u=>u<SPLIT?a0+(peak-a0)*bzA(u/SPLIT):peak+(target-peak)*bzB((u-SPLIT)/(1-SPLIT));
   const end=()=>{if(fin)return;fin=true;w.style.transform="rotate("+target+"deg)";if(an){try{an.cancel()}catch(e){}}w.style.willChange="";rot=target;done()};
   let an=null;
   if(w.animate){
     w.style.willChange="transform";
-    an=w.animate([{transform:"rotate("+a0+"deg)"},{transform:"rotate("+target+"deg)"}],{duration:dur,easing:"cubic-bezier(.165,.84,.44,1)",fill:"forwards"});
+    an=w.animate([
+      {transform:"rotate("+a0+"deg)",easing:"cubic-bezier("+SPIN_A.join(",")+")"},
+      {transform:"rotate("+peak+"deg)",offset:SPLIT,easing:"cubic-bezier("+SPIN_B.join(",")+")"},
+      {transform:"rotate("+target+"deg)"}
+    ],{duration:dur,fill:"forwards"});
     an.onfinish=end;
   }
   (function f(now){
     if(fin)return;
-    const k=Math.min(1,(now-t0)/dur),a=a0+(target-a0)*ease(k);
+    const k=Math.min(1,(now-t0)/dur),a=angle(k);
     if(!an)w.style.transform="rotate("+a+"deg)";
     const idx=Math.floor(((360-a%360)%360)/SEG);
     if(idx!==last){if(last>=0){tick(idx,k);if(now-lastF>90){lastF=now;ptr.classList.add("flick");setTimeout(()=>ptr.classList.remove("flick"),70)}}last=idx}
@@ -1309,11 +1324,11 @@ async function spin(){
   if(!p.none){const pr={uid,name:p.n,kind,used:false,day:fmt(new Date())};if(kind==="n")pr.exp=Date.now()+7*864e5;b.set(doc(collection(db,"prizes")),pr)}
   try{await b.commit()}catch(e){spinning=false;toast("تعذّر تدوير العجلة، حاول مجدداً.");render();return}
   const target=Math.ceil(rot/360)*360+360*6+(360-(i*SEG+SEG/2+(Math.random()*SEG*.6-SEG*.3)));
-  $("ww").classList.add("sp");whoosh(reduce?1.2:5.4);
+  $("ww").classList.add("sp");whoosh(reduce?1.2:8);
   const k=kind;
-  animate(target,reduce?1400:5600,()=>{
+  animate(target,reduce?1400:8200,()=>{
     $("ww").classList.remove("sp");spinning=false;
-    if(!p.none)$("wheel").insertAdjacentHTML("beforeend",'<path class="win" d="'+slice(i,N,138)+'"/>');
+    if(!p.none)$("wheel").insertAdjacentHTML("beforeend",'<path class="win" d="'+slice(i,N,140)+'"/>');
     popup(p,k);render();
   });
 }
