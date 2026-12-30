@@ -495,6 +495,7 @@ html.chatfull .cph .back{display:grid!important}
 html.chatfull .cm{flex:1;height:auto;min-height:0;overscroll-behavior:contain}
 html.chatfull .cf{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 </style>
+<style>.c-done{background:rgba(60,140,255,.22);color:#8fc0ff}.dsl{display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,255,255,.18);font-weight:800}.dsl input{width:20px;height:20px}</style>
 </head>
 <body>
 <div id="splash"><div class="sp-in">
@@ -603,7 +604,7 @@ const leftTxt=ms=>{const h=Math.ceil(ms/36e5);return h>=24?Math.floor(h/24)+" ي
 const SV=[{n:"حلاقة دقن",p:30},{n:"استشوار",p:40},{n:"حلاقة",p:50},{n:"حلاقة + استشوار",p:110,b:1}];
 const RV={"حلاقة دقن":["b"],"استشوار":["s1","s2"],"حلاقة":["r","d","hb"],"حلاقة + استشوار":["r","d","hb","s1","s2"]};
 let revs=[];
-const ST={p:"قيد المراجعة",ok:"معتمد",no:"مرفوض"};
+const ST={done:"مكتمل",p:"قيد المراجعة",ok:"معتمد",no:"مرفوض"};
 const t12=t=>{if(!t)return"";const p=t.split(":"),h=+p[0],m=+p[1]||0;return(h%12||12)+":"+String(m).padStart(2,"0")+" "+(h>=12?"مساءً":"صباحًا")};
 const swept=new Set();
 /* an order whose appointment passed by more than an hour is cancelled automatically (runs while this panel is open) */
@@ -779,6 +780,7 @@ function pointsModal(uid){
   body.append(E("p","sub","اختر الخدمة التي أنجزها العميل"+(early?" (تشمل مكافأة العودة المبكرة +10)":"")+(done?" — سُجّلت خدمة اليوم بالفعل":"")));
   let close=null;
   SV.forEach(sv=>{const add=sv.p+(early?10:0),b=E("button","tile");b.disabled=done;b.append(E("b","",sv.n),E("span","","+"+add+" نقطة VIP"+(sv.b?" + حظ مضاعف":"")));b.onclick=()=>applyService(uid,sv,add,close);body.append(b)});
+  prizes.filter(p=>p.uid===uid&&!p.used&&/^خصم/.test(p.name)&&(!p.exp||p.exp>Date.now())).reverse().forEach(p=>{const l=E("label","dsl"),c=E("input");c.type="checkbox";c.className="dstop";c.value=p.id;c.checked=!!p.spent;l.append(c,E("span","","إيقاف "+p.name+(p.spent?" (استُخدم في طلب)":p.act?" (مُفعَّل)":"")));body.prepend(l)});
   body.append(E("p","sub","تعديل يدوي للنقاط"));
   const row=E("div","row"),sel=E("select"),num=E("input");
   sel.innerHTML='<option value="vp">نقاط VIP</option><option value="np">نقاط عادية</option>';num.type="number";num.placeholder="مثال: 20 أو -20";num.style.margin="0";
@@ -788,8 +790,11 @@ function pointsModal(uid){
 }
 async function applyService(uid,sv,add,close){
   try{
+    const stop=[...document.querySelectorAll(".dstop:checked")].map(x=>x.value);
     const upd={vp:increment(add),lastSvc:todayS()};if(sv.b)upd.boost=increment(1);
     await updateDoc(doc(db,"users",uid),upd);
+    for(const id of stop)await updateDoc(doc(db,"prizes",id),{used:true,act:false});
+    for(const o of orders)if(o.uid===uid&&(o.st==="ok"||o.st==="p")&&(!o.date||o.date<=todayS()))await updateDoc(doc(db,"orders",o.id),{st:"done"});
     await sendMsg(uid,"تمت إضافة "+add+" نقطة VIP إلى رصيدك بعد خدمة «"+sv.n+"». شكراً لزيارتك!",true);
     let rvErr="";try{await setDoc(doc(collection(db,"reviews")),{uid,name:(users[uid]&&users[uid].name)||"",task:sv.n,svIds:RV[sv.n]||[],done:false,ts:Date.now()})}catch(e){rvErr=e.code||"خطأ"}
     toast(rvErr?"تمت إضافة "+add+" نقطة، لكن تعذّر إرسال طلب التقييم ("+rvErr+"). انشر قواعد Firestore الجديدة.":"تمت إضافة "+add+" نقطة");close&&close();

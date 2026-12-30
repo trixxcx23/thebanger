@@ -853,12 +853,13 @@ const WH={
   {n:"خصم 10%",l:["خصم 10%"],w:3,ci:2},TA,
   {n:"خصم 20%",l:["خصم 20%"],w:1,ci:3},TA]},
  v:{cost:VCOST,key:"vp",list:[
-  {n:"خصم 5%",l:["خصم 5%"],w:34,ci:0,vc:4},
-  {n:"خصم 10%",l:["خصم 10%"],w:28,ci:2,vc:0},
-  {n:"خصم 20%",l:["خصم 20%"],w:20,ci:2,vc:1},
-  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:13,ci:1,vc:2},
-  {n:"حلاقة مجانية",l:["حلاقة","مجانية"],w:4,ci:3,vc:3,big:1},
-  {n:GRAND,l:["حلاقة +","استشوار"],w:1,ci:4,big:1,grand:1}]}
+  {n:TA.n,l:TA.l,w:55,none:1,ci:0,vc:5},
+  {n:"خصم 5%",l:["خصم 5%"],w:18,ci:0,vc:4},
+  {n:"خصم 10%",l:["خصم 10%"],w:12,ci:2,vc:0},
+  {n:"خصم 20%",l:["خصم 20%"],w:8,ci:2,vc:1},
+  {n:"استشوار مجاني",l:["استشوار","مجاني"],w:5,ci:1,vc:2},
+  {n:"حلاقة مجانية",l:["حلاقة","مجانية"],w:1.5,ci:3,vc:3,big:1},
+  {n:GRAND,l:["حلاقة +","استشوار"],w:.5,ci:4,big:1,grand:1}]}
 };
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>fmt(new Date());
@@ -902,7 +903,7 @@ function buildOrderUI(){buildTPick();
     b.onclick=()=>{const e=$(sel);e.value=e.value===x.id?"":x.id;renderTotal()};el.appendChild(b)})};
   mk(HAIR,"svHair","oH");mk(STYLE,"svStyle","oS");buildDates();renderRatings();
 }
-const APP_VER="5.8";
+const APP_VER="6.1";
 let oStep=1,prevTab="menu",lastTab="menu",chatPushed=false;
 let rvList=[],rvCur=null,rvStars=0,rvPick=new Set(),rvLater=new Set();
 const SVN={};[...HAIR,...STYLE].forEach(x=>SVN[x.id]=x.n);
@@ -1045,7 +1046,7 @@ function buildMenu(){
 }
 const pt=(a,r)=>{const q=a*Math.PI/180;return[160+r*Math.sin(q),160-r*Math.cos(q)]};
 const slice=(i,N,r)=>{const A=pt(i*360/N,r),B=pt((i+1)*360/N,r);return"M160,160 L"+A[0].toFixed(1)+","+A[1].toFixed(1)+" A"+r+","+r+" 0 0 1 "+B[0].toFixed(1)+","+B[1].toFixed(1)+" Z"};
-const VF=["#4a0f24","#10294a","#241b08","#35200a","#2a1744"];
+const VF=["#4a0f24","#10294a","#241b08","#35200a","#2a1744","#262933"];
 function buildWheel(){
   const L=WH[kind].list,N=L.length,SEG=360/N,V=kind==="v";
   const ww=$("ww");ww.classList.toggle("vip",V);ww.parentElement.classList.toggle("vipcard",V);
@@ -1314,7 +1315,7 @@ async function spin(){
     i=pickW(L.map((p,j)=>j).filter(j=>win?!L[j].none:L[j].none),j=>L[j].w);
     const sc=used+1;upd.sc=sc;upd.sr=sc>=MAXSPIN?Date.now()+30*864e5:0;
   }else{
-    const vk=s.vk||0,f=Math.min(2.5,1+.1*vk),isFree=p=>!!p.big;
+    const vk=s.vk||0,f=Math.min(2,1+.05*vk),isFree=p=>!!p.big;
     i=pickW(L.map((p,j)=>j),j=>{const p=L[j];let x=p.w*(boosted&&p.big?BOOST:1);if(isFree(p))x*=f;if(p.grand&&recent)x=0;return x});
     upd.vk=isFree(L[i])?0:Math.min(50,vk+1);
     if(boosted)upd.boost=s.boost-1;
@@ -1344,7 +1345,7 @@ function renderPrizes(){
     const nm=d.querySelector(".nm");nm.textContent=p.name;
     const sm=document.createElement("small");sm.textContent=showDate(p.day)+" – "+(p.kind==="v"?"💎 عجلة VIP":"العجلة العادية");nm.appendChild(sm);
     const sp=d.querySelector("span");
-    if(p.used){sp.className="ok";sp.textContent="تم التسليم ✓"}
+    if(p.used){sp.className="ok";sp.textContent=/^خصم/.test(p.name)?"تم استخدامه ✓":"تم التسليم ✓"}
     else if(p.spent){sp.className="ok";sp.textContent="استُخدم في طلب ✓"}
     else if(dead){sp.className="exp";sp.textContent="انتهت الصلاحية"}
     else{sp.className="badge";sp.textContent=p.exp?"متبقي "+leftTxt(left):"بلا مهلة"}
@@ -1369,7 +1370,7 @@ async function sendOrder(){
 function renderOrders(){
   const box=$("orders");box.innerHTML="";
   if(!s.orders.length)box.innerHTML='<div class="card"><p class="sub" style="margin:0">لا توجد طلبات بعد.</p></div>';
-  const ST={p:["قيد المراجعة","سيتم الرد على طلبك خلال 24 ساعة."],ok:["تمت الموافقة","تمت الموافقة على طلبك. نتشرف بزيارتك."],no:["تعذّر قبول الطلب","يرجى التواصل مع الصالون لتحديد موعد آخر."]};
+  const ST={done:["مكتمل","اكتمل طلبك، شكراً لزيارتك."],p:["قيد المراجعة","سيتم الرد على طلبك خلال 24 ساعة."],ok:["تمت الموافقة","تمت الموافقة على طلبك. نتشرف بزيارتك."],no:["تعذّر قبول الطلب","يرجى التواصل مع الصالون لتحديد موعد آخر."]};
   s.orders.slice().reverse().forEach(o=>{
     const st=o.auto?["أُلغي تلقائياً","انقضى موعد حجزك بأكثر من ساعة دون حضور. يمكنك إرسال طلب جديد في أي وقت."]:(ST[o.st]||ST.p),c=document.createElement("div");c.className="card od";
     c.innerHTML='<div class="it" style="padding:0"><div class="nm"></div><span class="badge'+(o.st==="ok"?' ok2':'')+'"></span></div><small class="a"></small><small class="b"></small><small class="c"></small>';
